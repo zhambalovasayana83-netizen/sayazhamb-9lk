@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebLab · Учебный кабинет</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* ====== СТИЛИ ====== */
+        :root {
+            --bg: #060b14; --bg2: #091424; --card: #0d1728; --border: #1d2f4d;
+            --text: #f0f6ff; --muted: #8b9ebd;
+            --cyan: #00d4ff; --blue: #3b82f6; --purple: #8a2be2; --pink: #ff2d95; --lime: #8bff2a;
+            --grad: linear-gradient(90deg, var(--cyan), var(--blue), var(--purple), var(--pink));
+            --font: 'Inter', sans-serif; --mono: 'JetBrains Mono', monospace;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+        body { font-family: var(--font); background: var(--bg); color: var(--text); overflow-x: hidden; }
+        a { text-decoration: none; color: inherit; }
+        button { cursor: pointer; font-family: inherit; }
+
+        /* ФОН */
+        .bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: radial-gradient(circle at 10% 0%, #00d4ff15, transparent 40%), radial-gradient(circle at 90% 40%, #ff2d9515, transparent 40%); }
+        .grid-lines { position: absolute; inset: 0; background-image: linear-gradient(#ffffff05 1px, transparent 1px), linear-gradient(90deg, #ffffff05 1px, transparent 1px); background-size: 40px 40px; }
+        .orb { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.3; }
+        .o1 { width: 400px; height: 400px; background: var(--cyan); top: -100px; left: -100px; }
+        .o2 { width: 500px; height: 500px; background: var(--pink); top: 40%; right: -200px; }
+        .o3 { width: 600px; height: 600px; background: var(--purple); bottom: -200px; left: 30%; }
+
+        /* НАВИГАЦИЯ */
+        .nav { height: 72px; position: sticky; top: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 0 40px; background: #060b14e6; backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+        .brand { display: flex; align-items: center; gap: 12px; }
+        .brand-mark { width: 40px; height: 40px; border-radius: 10px; background: var(--grad); color: #000; font-weight: 900; font-size: 18px; display: grid; place-items: center; }
+        .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
+        .brand-text b { font-size: 14px; letter-spacing: 1px; }
+        .brand-text span { font-size: 11px; color: var(--muted); }
+        .nav-links { display: flex; gap: 8px; }
+        .nav-links a { font-size: 14px; color: var(--muted); padding: 8px 16px; border-radius: 20px; font-weight: 500; transition: 0.2s; }
+        .nav-links a:hover { color: var(--text); background: #ffffff0a; }
+        .nav-links a.active { background: var(--grad); color: #fff; }
+
+        /* ГЛАВНЫЙ ЭКРАН */
+        .hero { display: flex; align-items: center; justify-content: space-between; min-height: calc(100vh - 72px); padding: 0 8%; gap: 40px; }
+        .hero-content { max-width: 550px; }
+        .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: 2px; color: var(--cyan); margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+        .eyebrow::before { content: ''; width: 30px; height: 2px; background: var(--grad); }
+        h1 { font-size: 72px; font-weight: 900; line-height: 1.05; margin-bottom: 24px; letter-spacing: -2px; }
+        .grad-text { background: var(--grad); -webkit-background-clip: text; color: transparent; }
+        .hero-content p { font-size: 18px; color: var(--muted); line-height: 1.6; margin-bottom: 40px; }
+        .hero-actions { display: flex; gap: 16px; margin-bottom: 50px; }
+        .btn { display: inline-flex; align-items: center; justify-content: center; padding: 14px 28px; border-radius: 12px; font-weight: 700; font-size: 15px; border: 1px solid transparent; transition: 0.2s; }
+        .btn-primary { background: var(--grad); color: #fff; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 20px #00d4ff33; }
+        .btn-secondary { background: transparent; color: var(--text); border-color: var(--border); }
+        .btn-secondary:hover { background: #ffffff0a; }
+        .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); padding: 10px 20px; font-size: 13px; }
+        .btn-outline:hover { border-color: var(--cyan); color: var(--cyan); }
+        .hero-stats { display: flex; gap: 16px; }
+        .stat-item { background: var(--card); border: 1px solid var(--border); padding: 16px 24px; border-radius: 12px; }
+        .stat-item b { display: block; font-size: 24px; color: var(--cyan); margin-bottom: 4px; }
+        .stat-item span { font-size: 13px; color: var(--muted); }
+
+        .hero-visual { flex: 1; max-width: 600px; }
+        .code-window { background: #040a12; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; box-shadow: 0 30px 60px #00000080; }
+        .code-header { display: flex; align-items: center; padding: 16px; border-bottom: 1px solid var(--border); background: #ffffff03; }
+        .dot { width: 12px; height: 12px; border-radius: 50%; margin-right: 8px; }
+        .red { background: #ff5f56; } .yellow { background: #ffbd2e; } .green { background: #27c93f; }
+        .code-title { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-left: 12px; }
+        .live-tag { font-family: var(--mono); font-size: 10px; color: #27c93f; margin-left: auto; letter-spacing: 1px; }
+        .code-body { padding: 24px; font-family: var(--mono); font-size: 14px; line-height: 1.8; color: #e2e8f0; }
+        .c-comment { color: #6272a4; } .c-keyword { color: #ff79c6; } .c-string { color: #50fa7b; } .c-number { color: #ffb86c; } .c-func { color: #50fa7b; }
+        .code-footer { padding: 16px 24px; border-top: 1px solid var(--border); background: #ffffff03; }
+        .footer-label { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+        .footer-bar { height: 6px; background: #ffffff1a; border-radius: 3px; overflow: hidden; }
+        .footer-fill { height: 100%; background: var(--grad); border-radius: 3px; transition: 0.3s; width: 0%; }
+
+        /* СЕКЦИИ */
+        .section { padding: 100px 8%; max-width: 1400px; margin: 0 auto; }
+        .section-head { max-width: 800px; margin-bottom: 50px; }
+        .section-head h2 { font-size: 40px; font-weight: 800; margin-bottom: 16px; }
+        .section-head p { font-size: 16px; color: var(--muted); line-height: 1.6; }
+
+        /* МОДУЛИ */
+        .modules-layout { display: grid; grid-template-columns: 380px 1fr; gap: 30px; align-items: start; }
+        .modules-sidebar { display: flex; flex-direction: column; gap: 12px; }
+        .module-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+        .module-header { padding: 20px; display: flex; align-items: center; gap: 16px; cursor: pointer; transition: 0.2s; }
+        .module-header:hover { background: #ffffff05; }
+        .module-num { width: 36px; height: 36px; border-radius: 8px; background: #00d4ff15; color: var(--cyan); display: grid; place-items: center; font-weight: 700; font-size: 13px; }
+        .module-info { flex: 1; }
+        .module-title { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+        .module-meta { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+        .module-meta span { display: inline-block; width: 8px; height: 8px; border-radius: 2px; background: var(--cyan); }
+        .module-arrow { color: var(--muted); font-size: 12px; transition: 0.3s; }
+        .module-card.active .module-arrow { transform: rotate(180deg); }
+
+        .module-content { display: none; border-top: 1px solid var(--border); background: #00000020; }
+        .module-card.active .module-content { display: block; }
+        .lesson-item { padding: 16px 20px 16px 72px; border-bottom: 1px solid var(--border); cursor: pointer; transition: 0.2s; position: relative; }
+        .lesson-item:hover { background: #ffffff05; }
+        .lesson-item.active { background: #00d4ff08; border-left: 3px solid var(--cyan); }
+        .lesson-title { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+        .lesson-dots { display: flex; gap: 8px; font-size: 11px; color: var(--muted); font-family: var(--mono); }
+        .lesson-dots span { display: flex; align-items: center; gap: 4px; }
+
+        .lesson-view { background: var(--card); border: 1px solid var(--border); border-radius: 16px; min-height: 500px; padding: 40px; }
+        .empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; text-align: center; color: var(--muted); }
+        .empty-icon { font-size: 40px; margin-bottom: 16px; color: var(--border); }
+        .empty-state h3 { font-size: 20px; color: var(--text); margin-bottom: 8px; }
+
+        /* ВНУТРЕННОСТЬ УРОКА */
+        .lesson-badges { display: flex; gap: 12px; margin-bottom: 24px; }
+        .badge { padding: 6px 14px; border-radius: 20px; font-size: 11px; font-weight: 700; letter-spacing: 0.5px; }
+        .badge-module { background: #00d4ff15; color: var(--cyan); border: 1px solid #00d4ff33; }
+        .badge-time { background: #ffb02015; color: #ffb020; border: 1px solid #ffb02033; }
+        .badge-status { background: #ff2d9515; color: #ff2d95; border: 1px solid #ff2d9533; }
+        .lesson-view h1 { font-size: 32px; margin-bottom: 16px; letter-spacing: -0.5px; }
+        .lesson-desc { font-size: 16px; color: var(--muted); margin-bottom: 30px; }
+        .lesson-tabs { display: flex; gap: 20px; border-bottom: 1px solid var(--border); margin-bottom: 30px; }
+        .tab-btn { background: transparent; border: none; color: var(--muted); padding: 12px 0; font-size: 14px; font-weight: 600; border-bottom: 2px solid transparent; transition: 0.2s; display: flex; align-items: center; gap: 8px; }
+        .tab-btn:hover { color: var(--text); }
+        .tab-btn.active { color: var(--cyan); border-bottom-color: var(--cyan); }
+        .tab-content { display: none; animation: fadeIn 0.3s; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+
+        /* Стили для лекций */
+        .lecture-text p { font-size: 15px; line-height: 1.7; color: #cbd5e1; margin-bottom: 16px; }
+        .lecture-text ul, .lecture-text ol { padding-left: 20px; margin-bottom: 24px; }
+        .lecture-text li { font-size: 15px; line-height: 1.7; color: #cbd5e1; margin-bottom: 8px; }
+        .lecture-text code { font-family: var(--mono); background: #ffffff0a; padding: 2px 6px; border-radius: 4px; color: var(--cyan); }
+        .lecture-text strong { color: var(--text); }
+        .lecture-text table { width: 100%; border-collapse: collapse; margin-bottom: 24px; font-size: 14px; }
+        .lecture-text th, .lecture-text td { border: 1px solid var(--border); padding: 10px 14px; text-align: left; }
+        .lecture-text th { background: #ffffff05; color: var(--cyan); }
+        .code-block { background: #040a12; border: 1px solid var(--border); border-radius: 12px; padding: 20px; overflow-x: auto; font-family: var(--mono); font-size: 14px; line-height: 1.6; color: #e2e8f0; margin-bottom: 30px; white-space: pre-wrap; }
+        .action-btns { display: flex; gap: 12px; margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--border); }
+
+        /* ПЛЕЕР ВИДЕО */
+        .video-wrapper { width: 100%; aspect-ratio: 16/9; background: #000; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); margin-bottom: 20px; position: relative; }
+        .video-wrapper video { width: 100%; height: 100%; display: block; outline: none; object-fit: contain; }
+
+        /* АКТИВНОСТЬ */
+        .activity-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 30px; margin-bottom: 24px; }
+        .activity-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 30px; }
+        .activity-label { font-size: 11px; font-weight: 700; letter-spacing: 1px; color: var(--muted); margin-bottom: 8px; }
+        .activity-header h3 { font-size: 18px; }
+        .activity-percent { font-size: 32px; font-weight: 800; color: var(--cyan); }
+        .activity-list { display: flex; flex-direction: column; gap: 16px; }
+        .act-row { display: flex; align-items: center; gap: 16px; }
+        .act-row-name { width: 200px; font-size: 13px; font-weight: 600; }
+        .act-row-bar { flex: 1; height: 8px; background: #ffffff0a; border-radius: 4px; overflow: hidden; }
+        .act-row-fill { height: 100%; background: var(--lime); border-radius: 4px; width: 0%; transition: 0.3s; }
+        .act-row-stats { width: 100px; text-align: right; font-size: 11px; color: var(--muted); font-family: var(--mono); display: flex; gap: 8px; justify-content: flex-end; }
+
+        .reset-card { background: linear-gradient(90deg, #ff2d9510, transparent); border: 1px solid #ff2d9533; border-radius: 16px; padding: 24px 30px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+        .reset-card h3 { font-size: 16px; margin-bottom: 6px; }
+        .reset-card p { font-size: 13px; color: var(--muted); }
+        .reset-card .btn-outline { border-color: #ff2d9566; color: #ff2d95; }
+        .reset-card .btn-outline:hover { background: #ff2d9515; }
+
+        /* ПОТОК ДАННЫХ */
+        .flow-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 30px; }
+        .flow-header { font-family: var(--mono); font-size: 11px; color: var(--purple); letter-spacing: 1px; margin-bottom: 16px; display: inline-block; padding: 4px 10px; border: 1px solid #8a2be266; border-radius: 6px; }
+        .flow-card h3 { font-size: 18px; margin-bottom: 40px; }
+        .histogram { display: flex; align-items: flex-end; gap: 20px; height: 200px; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 20px; position: relative; }
+        .hist-grid { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; pointer-events: none; }
+        .hist-grid-line { height: 1px; background: #ffffff05; width: 100%; position: relative; }
+        .hist-grid-line span { position: absolute; left: -20px; top: -8px; font-size: 10px; color: var(--muted); }
+        .hist-bar-group { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; position: relative; z-index: 1; }
+        .hist-bar { width: 40px; background: var(--grad); border-radius: 6px 6px 0 0; transition: 0.3s; min-height: 2px; }
+        .hist-label { position: absolute; bottom: -30px; font-size: 10px; color: var(--muted); text-align: center; width: 100px; line-height: 1.2; }
+        .flow-note { font-size: 12px; color: var(--muted); margin-top: 40px; }
+
+        /* ИТОГИ */
+        .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .summary-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 30px; display: flex; flex-direction: column; }
+        .summary-label { font-size: 11px; font-weight: 700; letter-spacing: 1px; color: var(--cyan); margin-bottom: 20px; display: inline-block; padding: 4px 10px; border: 1px solid #00d4ff33; border-radius: 6px; align-self: flex-start; }
+        .summary-value { font-size: 40px; font-weight: 900; margin-bottom: 10px; line-height: 1; }
+        .summary-card h3 { font-size: 16px; margin-bottom: 10px; }
+        .summary-card p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+        /* ТЕСТ */
+        .quiz-container { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 40px; max-width: 800px; margin: 0 auto; }
+        .quiz-header { display: flex; justify-content: space-between; margin-bottom: 30px; font-size: 13px; color: var(--muted); }
+        .quiz-progress { height: 4px; background: #ffffff1a; border-radius: 2px; margin-bottom: 40px; overflow: hidden; }
+        .quiz-progress-fill { height: 100%; background: var(--grad); width: 0%; transition: 0.3s; }
+        .quiz-q { font-size: 20px; font-weight: 700; margin-bottom: 30px; }
+        .quiz-options { display: flex; flex-direction: column; gap: 12px; margin-bottom: 40px; }
+        .quiz-opt { background: #ffffff05; border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; display: flex; align-items: center; gap: 16px; cursor: pointer; transition: 0.2s; }
+        .quiz-opt:hover { background: #ffffff0a; border-color: #ffffff1a; }
+        .quiz-opt.selected { border-color: var(--cyan); background: #00d4ff10; }
+        .opt-key { width: 28px; height: 28px; border-radius: 6px; background: #ffffff0a; display: grid; place-items: center; font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--muted); }
+        .quiz-opt.selected .opt-key { background: var(--cyan); color: #000; }
+        .opt-text { font-size: 15px; }
+        .quiz-footer { display: flex; justify-content: space-between; align-items: center; }
+
+        /* ПОДВАЛ */
+        footer { border-top: 1px solid var(--border); padding: 30px 8%; margin-top: 60px; }
+        .footer-content { max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .footer-content p { font-size: 13px; color: var(--muted); }
+
+        /* АДАПТИВ */
+        @media (max-width: 1024px) {
+            .hero { flex-direction: column; padding-top: 60px; text-align: center; }
+            .eyebrow { justify-content: center; }
+            .hero-actions, .hero-stats { justify-content: center; }
+            .hero-visual { width: 100%; max-width: 100%; }
+            .modules-layout { grid-template-columns: 1fr; }
+            .summary-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- ФОН -->
+    <div class="bg">
+        <div class="grid-lines"></div>
+        <div class="orb o1"></div>
+        <div class="orb o2"></div>
+        <div class="orb o3"></div>
+    </div>
+
+    <!-- НАВИГАЦИЯ -->
+    <nav class="nav">
+        <a href="#" class="brand">
+            <div class="brand-mark">09</div>
+            <div class="brand-text">
+                <b>WEBLAB</b>
+                <span>учебный кабинет</span>
+            </div>
+        </a>
+        <div class="nav-links">
+            <a href="#hero" class="active">Главная</a>
+            <a href="#modules">Модули</a>
+            <a href="#activity">Состояние</a>
+            <a href="#flow">Поток данных</a>
+            <a href="#summary">Итоги</a>
+            <a href="#test">Тест</a>
+        </div>
+    </nav>
+
+    <!-- ГЛАВНЫЙ ЭКРАН -->
+    <header id="hero" class="hero">
+        <div class="hero-content">
+            <div class="eyebrow">ОСНОВЫ ВЕБ-РАЗРАБОТКИ</div>
+            <h1>Изучай веб.<br><span class="grad-text">Создавай</span><br>больше.</h1>
+            <p>Лекции, видео и практические задания собраны в одном кабинете. Проходи занятия по порядку, отмечай прочитанное и выполненное, отслеживай прогресс.</p>
+            <div class="hero-actions">
+                <a href="#modules" class="btn btn-primary">Перейти к модулям →</a>
+                <a href="#activity" class="btn btn-secondary">Мой прогресс</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item"><b>4</b><span>учебных модуля</span></div>
+                <div class="stat-item"><b>10</b><span>занятий</span></div>
+                <div class="stat-item"><b class="global-progress-text">0%</b><span>пройдено</span></div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="code-window">
+                <div class="code-header">
+                    <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                    <span class="code-title">learning_dashboard</span>
+                    <span class="live-tag">LIVE</span>
+                </div>
+                <div class="code-body">
+<pre><span class="c-comment">// твой учебный маршрут</span>
+<span class="c-keyword">const</span> course = {
+  topic: <span class="c-string">'web development'</span>,
+  lessons: <span class="c-number">10</span>,
+  actions: <span class="c-number">20</span>,
+  progress: <span class="c-number global-progress-text">0%</span>
+};
+<span class="c-func">learn</span>(course); <span class="c-comment">// keep going</span></pre>
+                </div>
+                <div class="code-footer">
+                    <div class="footer-label">Общий прогресс (чтение + практика)</div>
+                    <div class="footer-bar"><div class="footer-fill global-progress-bar"></div></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- МОДУЛИ -->
+        <section id="modules" class="section">
+            <div class="section-head">
+                <div class="eyebrow">01 · УЧЕБНАЯ ПРОГРАММА</div>
+                <h2>Твои модули</h2>
+                <p>Нажми на модуль, чтобы открыть меню-шторку со списком занятий. Выбери занятие — появятся лекция, видео и практическое задание.</p>
+            </div>
+            <div class="modules-layout">
+                <div class="modules-sidebar" id="moduleSidebar"></div>
+                <div class="lesson-view" id="lessonView">
+                    <div class="empty-state">
+                        <div class="empty-icon">⌁</div>
+                        <h3>Выбери учебный модуль</h3>
+                        <p>Слева открой модуль, затем выбери занятие.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- СОСТОЯНИЕ -->
+        <section id="activity" class="section">
+            <div class="section-head">
+                <div class="eyebrow">02 · МОЯ АКТИВНОСТЬ</div>
+                <h2>Состояние обучения</h2>
+                <p>Здесь отображаются проценты выполнения практических заданий и прочитанных лекций, а также прогресс по каждому модулю.</p>
+            </div>
+            <div class="activity-card">
+                <div class="activity-header">
+                    <div>
+                        <div class="activity-label">ПРАКТИКА</div>
+                        <h3>Выполнение заданий</h3>
+                    </div>
+                    <div class="activity-percent global-progress-text">0%</div>
+                </div>
+                <div class="activity-list" id="activityList"></div>
+            </div>
+            <div class="reset-card">
+                <div>
+                    <h3>Хочешь пройти курс с самого начала?</h3>
+                    <p>Кнопка удалит отметки прочитанных лекций и выполненных практик, заметки и результат теста.</p>
+                </div>
+                <button class="btn btn-outline" id="resetBtn">↻ Начать всё заново</button>
+            </div>
+        </section>
+
+        <!-- ПОТОК ДАННЫХ -->
+        <section id="flow" class="section">
+            <div class="section-head">
+                <div class="eyebrow">03 · ВИЗУАЛИЗАЦИЯ ДАННЫХ</div>
+                <h2>Поток данных</h2>
+                <p>Гистограмма показывает активность по каждому модулю: сколько лекций прочитано и сколько практик выполнено.</p>
+            </div>
+            <div class="flow-card">
+                <div class="flow-header">DATA FLOW · HISTOGRAM</div>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <h3>Активность по модулям</h3>
+                    <span id="flowTotalText" style="font-size:12px; color:var(--muted);">0 из 20</span>
+                </div>
+                <div class="histogram" id="histogram"></div>
+                <p class="flow-note">Одна колонка — один модуль. Высота колонки = количество прочитанных лекций + выполненных практик в этом модуле.</p>
+            </div>
+        </section>
+
+        <!-- ИТОГИ -->
+        <section id="summary" class="section">
+            <div class="section-head">
+                <div class="eyebrow">04 · РЕЗУЛЬТАТ ОБУЧЕНИЯ</div>
+                <h2>Твои итоги</h2>
+                <p>Раздел собирает изученные темы, прочитанные лекции, выполненные практические работы и результаты тестирования.</p>
+            </div>
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <div class="summary-label">МОЙ РЕЗУЛЬТАТ</div>
+                    <div class="summary-value global-progress-text" style="color: var(--lime);">0%</div>
+                    <h3>Практические задания выполнены</h3>
+                    <p>Общий процент завершённых практик по всем занятиям.</p>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-label">ИЗУЧЕНО</div>
+                    <div class="summary-value" id="summaryLessons">0 из 10 занятий</div>
+                    <p id="summaryLessonsDesc">Пока нет изученных занятий.</p>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-label">ТЕСТИРОВАНИЕ</div>
+                    <div class="summary-value" id="summaryTest">Тест ещё не пройден</div>
+                    <p>Ответь на вопросы по материалам лекций, чтобы увидеть результат.</p>
+                    <a href="#test" class="btn btn-outline" style="margin-top: 10px;">Перейти к тесту →</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ТЕСТ -->
+        <section id="test" class="section">
+            <div class="section-head">
+                <div class="eyebrow">05 · ПРОВЕРКА ЗНАНИЙ</div>
+                <h2>Итоговый тест</h2>
+                <p>Вопросы составлены по всем пройденным лекциям: HTML, JavaScript, веб-разработка и публикация сайтов.</p>
+            </div>
+            <div class="quiz-container" id="quizContainer"></div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="brand">
+                <div class="brand-mark">09</div>
+                <div class="brand-text">
+                    <b>WEBLAB</b>
+                    <span>учебный кабинет</span>
+                </div>
+            </div>
+            <p>Интерактивный курс по веб-разработке · Учись в своём темпе</p>
+            <a href="#hero" style="color: var(--cyan); text-decoration: none; font-size: 14px;">↑ Наверх</a>
+        </div>
+    </footer>
+
+    <script>
+        // === ДАННЫЕ КУРСА С ТОЧНЫМИ ПУТЯМИ К ВАШИМ ВИДЕО ===
+        const courseData = [
+            {
+                id: 'm1', num: '01', title: 'HTML и структура страницы', desc: 'Разметка и элементы',
+                lessons: [
+                    {
+                        id: 'l1-1', title: 'Занятие 1: Структура HTML-документа', time: '20 минут',
+                        intro: 'Объявление стандарта, служебная часть head, правила вложенности тегов.',
+                        theory: `
+                            <table>
+                                <tr><th>Элемент</th><th>Назначение</th></tr>
+                                <tr><td><code>&lt;!DOCTYPE html&gt;</code></td><td>Объявляет современный стандарт. Всегда первая строка.</td></tr>
+                                <tr><td><code>&lt;html lang="ru"&gt;</code></td><td>Корневой элемент; lang помогает поисковикам и скринридерам.</td></tr>
+                                <tr><td><code>&lt;head&gt;</code></td><td>Служебная информации: кодировка, заголовок, стили. Не видна пользователю. =)</td></tr>
+                                <tr><td><code>&lt;meta charset="UTF-8"&gt;</code></td><td>Кодировка. Без неё будут «кракозябры» вместо кириллицы.</td></tr>
+                                <tr><td><code>&lt;meta name="viewport"&gt;</code></td><td>Корректное отображение на мобильных устройствах.</td></tr>
+                                <tr><td><code>&lt;title&gt;</code></td><td>Текст во вкладке браузера и в результатах поиска</td></tr>
+                                <tr><td><code>&lt;body&gt;</code></td><td>Все видимое содержимое страницы</td></tr>
+                            </table>
+                            <p><strong>Одиночные (пустые) теги</strong> не имеют закрывающего тега: <code>&lt;br&gt;</code>, <code>&lt;hr&gt;</code>, <code>&lt;img&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;meta&gt;</code>, <code>&lt;link&gt;</code></p>
+                            
+                            <p><strong>Правила вложенности:</strong></p>
+                            <p>Неправильно:</p>
+                            <div class="code-block">&lt;p&gt;&lt;strong&gt;Жирный и &lt;em&gt;курсив&lt;/strong&gt;&lt;/em&gt;&lt;/p&gt;</div>
+                            <p>Правильно:</p>
+                            <div class="code-block">&lt;p&gt;&lt;strong&gt;Жирный&lt;/strong&gt; и &lt;em&gt;курсив&lt;/em&gt;&lt;/p&gt;</div>
+                        `,
+                        video: 'video/структура HTML.mp4', 
+                        practice: 'Создай файл index.html и напиши базовую структуру. Проверь, чтобы все теги были закрыты в правильном порядке (без пересечений).'
+                    },
+                    {
+                        id: 'l1-2', title: 'Занятие 2: Блочные и строчные элементы', time: '15 минут',
+                        intro: 'Разбираем поведение элементов, универсальные контейнеры и тег img.',
+                        theory: `
+                            <table>
+                                <tr><th>Тип</th><th>Поведение</th></tr>
+                                <tr><td>Блочные</td><td>Занимают всю ширину, начинаются с новой строки.</td></tr>
+                                <tr><td>Строчные</td><td>Занимают только все содержимое, в потоке текста</td></tr>
+                            </table>
+                            <p>Универсальные «контейнеры без смысла»:</p>
+                            <ul>
+                                <li><code>&lt;div&gt;</code> - блочный контейнер (для группировки и стилей)</li>
+                                <li><code>&lt;span&gt;</code> - строчный контейнер</li>
+                            </ul>
+                            <p>Тег <code>&lt;img&gt;</code>:</p>
+                            <ul>
+                                <li><code>src</code> – путь к файлу</li>
+                                <li><code>alt</code> – обязательный альтернативный текст! Показывается, если картинка не загрузилась.</li>
+                                <li><code>Width/height</code> – размер в пикселях</li>
+                            </ul>
+                        `,
+                        video: 'video/элементы.mp4',
+                        practice: 'Создай страницу с блоком div, внутри которого будет строчный элемент span, а также добавь любое изображение с обязательным атрибутом alt.'
+                    },
+                    {
+                        id: 'l1-3', title: 'Занятие 3: Практика — Код портфолио', time: '30 минут',
+                        intro: 'Разбираем готовый HTML-код портфолио веб-разработчика.',
+                        theory: `
+                            <p>Ниже представлен полный код учебного проекта. Изучи, как используются семантические теги (header, main, section, article, footer), списки, формы и изображения.</p>
+                            <div class="code-block">
+&lt;!DOCTYPE html&gt;
+&lt;html lang="ru"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Иван Иванов — веб-разработчик&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;header&gt;&lt;h1&gt;Иван Иванов&lt;/h1&gt;&lt;/header&gt;
+    &lt;main&gt;
+        &lt;section id="about"&gt;
+            &lt;h2&gt;Обо мне&lt;/h2&gt;
+            &lt;p&gt;Привет! Я изучаю &lt;strong&gt;веб-разработку&lt;/strong&gt;.&lt;/p&gt;
+        &lt;/section&gt;
+    &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+                            </div>
+                        `,
+                        video: '', 
+                        practice: 'Скопируй код и создай файл index.html на компьютере. Проверь, как он откроется в браузере.'
+                    }
+                ]
+            },
+            {
+                id: 'm2', num: '02', title: 'Основы JavaScript', desc: 'Переменные, типы и условия',
+                lessons: [
+                    {
+                        id: 'l2-1', title: 'Занятие 1: Что такое JS и как его подключить', time: '20 минут',
+                        intro: 'Назначение языка, "три кита" веб-страницы и атрибут defer.',
+                        theory: `
+                            <p><strong>JS</strong> – язык программирования, который выполняется в браузере и позволяет:</p>
+                            <ol>
+                                <li>Реагировать на клики, ввод текста, прокрутку</li>
+                                <li>Менять HTML и CSS без перезагрузки страницы</li>
+                                <li>Проверять данные форм до отправки</li>
+                            </ol>
+                            <p><strong>«Три кита» веб-страницы:</strong> HTML – структура, CSS – оформление, JS – поведение.</p>
+                            <p><strong>Подключение скриптов:</strong> Правильный способ – внешний файл.</p>
+                            <div class="code-block">
+&lt;body&gt;
+  ...
+  &lt;script src="js/script.js" defer&gt;&lt;/script&gt;
+&lt;/body&gt;
+                            </div>
+                        `,
+                        video: 'video/java.mp4',
+                        practice: 'Создай файл script.js и подключи его в HTML с атрибутом defer.'
+                    },
+                    {
+                        id: 'l2-2', title: 'Занятие 2: Переменные, типы данных и строки', time: '25 минут',
+                        intro: 'let, const, базовые типы, объекты, массивы и шаблонные строки.',
+                        theory: `
+                            <p><strong>Основы языка JS:</strong></p>
+                            <div class="code-block">
+let age = 20; //можно менять
+age = 67;
+const name = "Жирный шрифт";//константа, менять нельзя
+                            </div>
+                            <p><strong>Правило:</strong> всегда начинайте с const, переходите на let, только если значение действительно будет меняться.</p>
+                            
+                            <p><strong>Типы данных:</strong></p>
+                            <div class="code-block">
+const text = "Сайт байна";
+const number = 67;
+const isActive = true;
+const empty = null;
+let notSet;
+
+const user = { name: "Артур", age: 52 };
+const skills = ["HTML", "CSS", "JS"];
+                            </div>
+                        `,
+                        video: 'video/типы данных.mp4',
+                        practice: 'Создай переменные name, age и массив skills. Выведи в консоль фразу с помощью шаблонных строк.'
+                    },
+                    {
+                        id: 'l2-3', title: 'Занятие 3: Условия', time: '15 минут',
+                        intro: 'Конструкция if / else if / else.',
+                        theory: `
+                            <p><strong>Условия:</strong></p>
+                            <div class="code-block">
+const hour = 14;
+
+if (hour < 12) {
+  console.log("Всем доброе утро =)");
+}
+else if (hour < 18) {
+  console.log("Всем добрый день =P");
+}
+else {
+  console.log("Всем добрый вечер =/");
+}
+                            </div>
+                        `,
+                        video: 'video/Условие.mp4',
+                        practice: 'Создай скрипт, который проверяет переменную hour. Если hour < 12, выведи "Доброе утро", иначе — "Добрый вечер".'
+                    }
+                ]
+            },
+            {
+                id: 'm3', num: '03', title: 'Веб-разработка и публикация', desc: 'Интернет, URL, хостинг',
+                lessons: [
+                    {
+                        id: 'l3-1', title: 'Занятие 1: Путь запроса и анатомия URL', time: '20 минут',
+                        intro: 'Что происходит при вводе адреса, роль DNS и разбор ссылки на части.',
+                        theory: `
+                            <p><strong>Путь запроса:</strong></p>
+                            <ol>
+                                <li>Вводим: my-site.netlify.app</li>
+                                <li>Браузер спрашивает DNS-сервер: «Какой IP-адрес у этого домена?»</li>
+                                <li>DNS отвечает: «104.198.14.52»</li>
+                                <li>Браузер отправляет HTTP-запрос: GET /</li>
+                                <li>Сервер отвечает: 200 OK + index.html</li>
+                                <li>Браузер скачивает CSS и JS, отрисовывает страницу.</li>
+                            </ol>
+                            <p><strong>Анатомия URL:</strong> <code>https://my-site.netlify.app/projects/web.html?lang=ru#skills</code></p>
+                        `,
+                        video: 'video/запрос URL.mp4',
+                        practice: 'Разбери URL любого популярного сайта на составляющие: найдите протокол, домен, путь и параметры.'
+                    },
+                    {
+                        id: 'l3-2', title: 'Занятие 2: Хостинг и домены', time: '25 минут',
+                        intro: 'Где живут сайты, виды хостинга и как купить домен.',
+                        theory: `
+                            <p><strong>Хостинг</strong> – услуга размещения файлов сайта на сервере, доступном из интернета.</p>
+                            <p>Для статических сайтов идеальны бесплатные хостинги:</p>
+                            <ul>
+                                <li><strong>Netlify</strong> — публикация перетаскиванием папки.</li>
+                                <li><strong>GitHub Pages</strong> — публикация из репозитория кода.</li>
+                            </ul>
+                            <p><strong>Домены и DNS:</strong> DNS связывает понятные имена с IP. Свой домен покупают у регистратора (reg.ru).</p>
+                        `,
+                        video: 'video/хостинг и домен.mp4',
+                        practice: 'Создайте аккаунт на GitHub и опубликуйте ваш проект (из первого модуля) на GitHub Pages.'
+                    },
+                    {
+                        id: 'l3-3', title: 'Занятие 3: HTTPS и коды состояния', time: '15 минут',
+                        intro: 'Шифрование SSL и основные HTTP-коды.',
+                        theory: `
+                            <p><strong>HTTPS</strong> – тот же HTTP + шифрование (буква s - secure). Обеспечивается SSL–сертификатом.</p>
+                            <p><strong>Коды состояния HTTP:</strong></p>
+                            <table>
+                                <tr><th>Код</th><th>Значение</th></tr>
+                                <tr><td>200</td><td>ОК, все успешно</td></tr>
+                                <tr><td>301/302</td><td>Перенаправление</td></tr>
+                                <tr><td>404</td><td>Страница не найдена</td></tr>
+                                <tr><td>403</td><td>Доступ запрещен</td></tr>
+                                <tr><td>500</td><td>Ошибка сервера</td></tr>
+                            </table>
+                        `,
+                        video: 'video/HTTPS.mp4',
+                        practice: 'Откройте инструменты разработчика (F12) на вкладке Network (Сеть) на любом сайте и посмотрите коды состояния.'
+                    }
+                ]
+            },
+            {
+                id: 'm4', num: '04', title: 'API, JSON и Fetch', desc: 'Обмен данными',
+                lessons: [
+                    {
+                        id: 'l4-1', title: 'Занятие 1: Что такое API', time: '20 минут',
+                        intro: 'Application Programming Interface — как программы общаются друг с другом.',
+                        theory: `
+                            <p><strong>API</strong> (Application Programming Interface) — это интерфейс, через который одна программа может запрашивать данные у другой.</p>
+                            <p><strong>JSON</strong> — текстовый формат обмена данными, основанный на синтаксисе JavaScript.</p>
+                            <p>Для запросов используется встроенный метод <code>fetch()</code>.</p>
+                        `,
+                        video: 'video/API.mp4',
+                        practice: 'Сделай запрос к публичному API (https://jsonplaceholder.typicode.com/posts/1) с помощью fetch и выведи полученный JSON в консоль.'
+                    }
+                ]
+            }
+        ];
+
+        // === ЛОГИКА ===
+        let state = JSON.parse(localStorage.getItem('weblab_state')) || {
+            readLessons: [], donePractices: [], quizScore: null, quizCompleted: false
+        };
+
+        function saveState() {
+            localStorage.setItem('weblab_state', JSON.stringify(state));
+            updateProgress();
+        }
+
+        const sidebar = document.getElementById('moduleSidebar');
+        const lessonView = document.getElementById('lessonView');
+        let currentLesson = null;
+
+        function renderModules() {
+            sidebar.innerHTML = '';
+            courseData.forEach(mod => {
+                const readCount = mod.lessons.filter(l => state.readLessons.includes(l.id)).length;
+                const doneCount = mod.lessons.filter(l => state.donePractices.includes(l.id)).length;
+                
+                const card = document.createElement('div');
+                card.className = 'module-card';
+                card.innerHTML = `
+                    <div class="module-header" onclick="toggleModule(this)">
+                        <div class="module-num">${mod.num}</div>
+                        <div class="module-info">
+                            <div class="module-title">${mod.title}</div>
+                            <div class="module-meta">
+                                ${mod.desc} · <span></span> ${readCount}/${mod.lessons.length} · ✓ ${doneCount}/${mod.lessons.length}
+                            </div>
+                        </div>
+                        <div class="module-arrow">▼</div>
+                    </div>
+                    <div class="module-content">
+                        ${mod.lessons.map(lesson => {
+                            const isRead = state.readLessons.includes(lesson.id);
+                            const isDone = state.donePractices.includes(lesson.id);
+                            return `
+                                <div class="lesson-item ${currentLesson === lesson.id ? 'active' : ''}" onclick="selectLesson('${lesson.id}', this)">
+                                    <div class="lesson-title">${lesson.title}</div>
+                                    <div class="lesson-dots">
+                                        <span style="color: ${isRead ? 'var(--cyan)' : 'var(--muted)'}">■ Лекция</span>
+                                        <span style="color: ${isDone ? 'var(--lime)' : 'var(--muted)'}">✓ Практика</span>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                `;
+                sidebar.appendChild(card);
+            });
+        }
+
+        function toggleModule(header) {
+            const card = header.closest('.module-card');
+            card.classList.toggle('active');
+        }
+
+        function selectLesson(lessonId, element) {
+            currentLesson = lessonId;
+            document.querySelectorAll('.lesson-item').forEach(el => el.classList.remove('active'));
+            if(element) element.classList.add('active');
+
+            let lessonData, modData;
+            courseData.forEach(m => {
+                const found = m.lessons.find(l => l.id === lessonId);
+                if(found) { lessonData = found; modData = m; }
+            });
+
+            if(!lessonData) return;
+
+            const isRead = state.readLessons.includes(lessonId);
+            const isDone = state.donePractices.includes(lessonId);
+
+            lessonView.innerHTML = `
+                <div class="lesson-badges">
+                    <span class="badge badge-module">МОДУЛЬ ${modData.num}</span>
+                    <span class="badge badge-time">${lessonData.time}</span>
+                    <span class="badge badge-status">${isRead ? 'ПРОЧИТАНО' : 'В РАБОТЕ'}</span>
+                </div>
+                <h1>${lessonData.title.replace(/Занятие \d:\s*/, '')}</h1>
+                <p class="lesson-desc">${lessonData.intro}</p>
+                
+                <div class="lesson-tabs">
+                    <button class="tab-btn active" onclick="switchTab('theory', this)">📖 Лекция</button>
+                    <button class="tab-btn" onclick="switchTab('video', this)">▶ Видео</button>
+                    <button class="tab-btn" onclick="switchTab('practice', this)">✍ Практическое задание</button>
+                </div>
+
+                <div class="tab-content active" id="tab-theory">
+                    <div class="lecture-text">${lessonData.theory}</div>
+                    <div class="action-btns">
+                        <button class="btn btn-outline" onclick="markRead('${lessonId}')" style="color: ${isRead ? 'var(--lime)' : 'var(--text)'}; border-color: ${isRead ? 'var(--lime)' : 'var(--border)'}">
+                            ${isRead ? '✓ Прочитано' : 'Отметить как прочитанное'}
+                        </button>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="tab-video">
+                    ${lessonData.video ? `
+                        <div class="video-wrapper">
+                            <video src="${lessonData.video}" controls playsinline preload="metadata"></video>
+                        </div>
+                    ` : '<p style="color:var(--muted)">Видео для этого занятия пока не добавлено.</p>'}
+                </div>
+
+                <div class="tab-content" id="tab-practice">
+                    <p style="margin-bottom: 20px; line-height: 1.6;">${lessonData.practice}</p>
+                    <div class="action-btns">
+                        <button class="btn btn-primary" onclick="markDone('${lessonId}')" style="${isDone ? 'background: var(--lime); color: #000;' : ''}">
+                            ${isDone ? '✓ Задание выполнено' : 'Отметить выполненным'}
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function switchTab(tabId, btn) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById('tab-' + tabId).classList.add('active');
+            
+            const vid = document.querySelector('#tab-video video');
+            if (vid && tabId !== 'video') vid.pause();
+        }
+
+        function markRead(id) {
+            if(!state.readLessons.includes(id)) {
+                state.readLessons.push(id);
+                saveState();
+                selectLesson(id, document.querySelector(`.lesson-item.active`));
+                renderModules();
+            }
+        }
+
+        function markDone(id) {
+            if(!state.donePractices.includes(id)) {
+                state.donePractices.push(id);
+                saveState();
+                selectLesson(id, document.querySelector(`.lesson-item.active`));
+                renderModules();
+            }
+        }
+
+        function updateProgress() {
+            const totalLessons = courseData.reduce((acc, m) => acc + m.lessons.length, 0);
+            const totalActions = totalLessons * 2;
+            const doneActions = state.readLessons.length + state.donePractices.length;
+            const percent = Math.round((doneActions / totalActions) * 100) || 0;
+
+            document.querySelectorAll('.global-progress-text').forEach(el => {
+                el.textContent = percent + '%';
+            });
+            document.querySelectorAll('.global-progress-bar').forEach(el => el.style.width = percent + '%');
+
+            document.getElementById('summaryLessons').textContent = `${state.readLessons.length} из ${totalLessons} занятий`;
+            if(state.readLessons.length > 0) {
+                document.getElementById('summaryLessonsDesc').innerHTML = `<div style="background:var(--card); padding:8px; border-radius:6px; font-size:12px; margin-top:10px; border:1px solid var(--border); display:flex; align-items:center; gap:8px;"><span style="color:var(--cyan)">■</span> ${state.readLessons.length} лекций изучено</div>`;
+            }
+
+            if (state.quizCompleted && state.quizScore !== null) {
+                document.getElementById('summaryTest').textContent = `Оценка: ${state.quizScore} / 5`;
+            }
+
+            renderActivityList();
+            renderHistogram(doneActions, totalActions);
+        }
+
+        function renderActivityList() {
+            const list = document.getElementById('activityList');
+            list.innerHTML = '';
+            
+            courseData.forEach(mod => {
+                const read = mod.lessons.filter(l => state.readLessons.includes(l.id)).length;
+                const done = mod.lessons.filter(l => state.donePractices.includes(l.id)).length;
+                const total = mod.lessons.length;
+                const percent = Math.round(((read + done) / (total * 2)) * 100);
+
+                list.innerHTML += `
+                    <div class="act-row">
+                        <div class="act-row-name">${mod.title}</div>
+                        <div class="act-row-bar"><div class="act-row-fill" style="width: ${percent}%; ${percent > 0 ? 'background: var(--cyan);' : ''}"></div></div>
+                        <div class="act-row-stats">
+                            <span style="color:var(--cyan)">${percent}%</span>
+                            <span style="color:var(--muted)">■ ${read}/${total}</span>
+                            <span style="color:var(--muted)">✓ ${done}/${total}</span>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function renderHistogram(doneActions, totalActions) {
+            const hist = document.getElementById('histogram');
+            hist.innerHTML = `
+                <div class="hist-grid">
+                    <div class="hist-grid-line"><span>6</span></div>
+                    <div class="hist-grid-line"><span>4</span></div>
+                    <div class="hist-grid-line"><span>2</span></div>
+                    <div class="hist-grid-line"><span>0</span></div>
+                </div>
+            `;
+
+            document.getElementById('flowTotalText').textContent = `${doneActions} из ${totalActions}`;
+
+            courseData.forEach(mod => {
+                const read = mod.lessons.filter(l => state.readLessons.includes(l.id)).length;
+                const done = mod.lessons.filter(l => state.donePractices.includes(l.id)).length;
+                const val = read + done;
+                const height = Math.min((val / 6) * 100, 100);
+
+                hist.innerHTML += `
+                    <div class="hist-bar-group">
+                        <div style="font-size: 12px; color: var(--cyan); margin-bottom: 8px;">${val}</div>
+                        <div class="hist-bar" style="height: ${height}%; ${val === 0 ? 'background: var(--border);' : ''}"></div>
+                        <div class="hist-label">${mod.title.split(' ')[0]}<br>${mod.title.split(' ')[1] || ''}</div>
+                    </div>
+                `;
+            });
+        }
+
+        // === ТЕСТ ===
+        const quizData = [
+            { q: "Какой тег объявляет современный стандарт HTML и всегда пишется первой строкой?", opts: ["<html>", "<!DOCTYPE html>", "<head>", "<body>"], a: 1 },
+            { q: "Какой атрибут у тега <script> гарантирует, что скрипт выполнится только после полной загрузки HTML?", opts: ["async", "defer", "src", "type"], a: 1 },
+            { q: "Какая переменная не может быть переопределена после объявления?", opts: ["let", "var", "const", "set"], a: 2 },
+            { q: "Что из перечисленного является универсальным блочным контейнером?", opts: ["<span>", "<div>", "<img>", "<a>"], a: 1 },
+            { q: "Какой HTTP-код означает, что страница не найдена?", opts: ["200 OK", "301 Redirect", "403 Forbidden", "404 Not Found"], a: 3 }
+        ];
+
+        let currentQ = 0;
+        let selectedAnswers = new Array(quizData.length).fill(null);
+
+        function renderQuiz() {
+            const container = document.getElementById('quizContainer');
+            
+            if (state.quizCompleted) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 40px;">
+                        <div style="font-size: 60px; font-weight: 900; background: var(--grad); -webkit-background-clip: text; color: transparent; margin-bottom: 20px;">${state.quizScore}/5</div>
+                        <h3 style="font-size: 24px; margin-bottom: 12px;">Тест завершён</h3>
+                        <p style="color: var(--muted); margin-bottom: 30px;">Отличная работа! Вы можете пройти тест заново в любой момент.</p>
+                        <button class="btn btn-outline" onclick="resetQuiz()">Пройти заново</button>
+                    </div>
+                `;
+                return;
+            }
+
+            const q = quizData[currentQ];
+            const progress = ((currentQ) / quizData.length) * 100;
+
+            container.innerHTML = `
+                <div class="quiz-header">
+                    <span>ВОПРОС ${currentQ + 1} / ${quizData.length}</span>
+                    <span>Верно: <b style="color:var(--lime)" id="quizScoreDisplay">0</b></span>
+                </div>
+                <div class="quiz-progress"><div class="quiz-progress-fill" style="width: ${progress}%"></div></div>
+                <div class="quiz-q">${q.q}</div>
+                <div class="quiz-options">
+                    ${q.opts.map((opt, i) => `
+                        <div class="quiz-opt ${selectedAnswers[currentQ] === i ? 'selected' : ''}" onclick="selectQuizOpt(${i})">
+                            <div class="opt-key">${String.fromCharCode(65+i)}</div>
+                            <div class="opt-text">${opt}</div>
+                        </div>
+                    `).join('')}
+                </div>
+                <div class="quiz-footer">
+                    <button class="btn btn-outline" ${currentQ === 0 ? 'disabled style="opacity:0.5"' : 'onclick="prevQuiz()"'}>Начать заново</button>
+                    <button class="btn btn-primary" onclick="nextQuiz()">${currentQ === quizData.length - 1 ? 'Завершить' : 'Следующий вопрос →'}</button>
+                </div>
+            `;
+        }
+
+        function selectQuizOpt(idx) {
+            selectedAnswers[currentQ] = idx;
+            renderQuiz();
+        }
+
+        function nextQuiz() {
+            if (selectedAnswers[currentQ] === null) {
+                alert('Выберите вариант ответа!');
+                return;
+            }
+            if (currentQ < quizData.length - 1) {
+                currentQ++;
+                renderQuiz();
+            } else {
+                let score = 0;
+                quizData.forEach((q, i) => { if (selectedAnswers[i] === q.a) score++; });
+                state.quizScore = score;
+                state.quizCompleted = true;
+                saveState();
+                renderQuiz();
+            }
+        }
+
+        function prevQuiz() {
+            if (confirm('Начать тест заново?')) resetQuiz();
+        }
+
+        function resetQuiz() {
+            currentQ = 0;
+            selectedAnswers.fill(null);
+            state.quizCompleted = false;
+            state.quizScore = null;
+            saveState();
+            renderQuiz();
+        }
+
+        document.getElementById('resetBtn').addEventListener('click', () => {
+            if(confirm('Вы уверены, что хотите сбросить весь прогресс?')) {
+                state = { readLessons: [], donePractices: [], quizScore: null, quizCompleted: false };
+                saveState();
+                renderModules();
+                currentLesson = null;
+                lessonView.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">⌁</div>
+                        <h3>Выбери учебный модуль</h3>
+                        <p>Слева открой модуль, затем выбери занятие.</p>
+                    </div>
+                `;
+                resetQuiz();
+            }
+        });
+
+        // Инициализация
+        renderModules();
+        updateProgress();
+        renderQuiz();
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            document.querySelectorAll('section, header').forEach(sec => {
+                if (scrollY >= sec.offsetTop - 100) current = sec.getAttribute('id');
+            });
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
