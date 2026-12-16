@@ -139,7 +139,7 @@
 
         /* ПЛЕЕР ВИДЕО */
         .video-wrapper { width: 100%; aspect-ratio: 16/9; background: #000; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); margin-bottom: 20px; position: relative; }
-        .video-wrapper video { width: 100%; height: 100%; display: block; outline: none; object-fit: contain; }
+        .video-wrapper video, .video-wrapper iframe { width: 100%; height: 100%; display: block; outline: none; border: none; }
 
         /* АКТИВНОСТЬ */
         .activity-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 30px; margin-bottom: 24px; }
@@ -399,7 +399,17 @@
     </footer>
 
     <script>
-        // === ДАННЫЕ КУРСА С ТОЧНЫМИ ПУТЯМИ К ВАШИМ ВИДЕО ===
+        // Функция преобразования обычной ссылки VK Видео в embed-ссылку для iframe
+        function getEmbedUrl(url) {
+            if (!url) return '';
+            const match = url.match(/video(-?\d+)_(\d+)/);
+            if (match) {
+                return `https://vk.com/video_ext.php?oid=${match[1]}&id=${match[2]}&hd=2`;
+            }
+            return url;
+        }
+
+        // === ДАННЫЕ КУРСА С ВАШИМИ НОВЫМИ ВИДЕО ===
         const courseData = [
             {
                 id: 'm1', num: '01', title: 'HTML и структура страницы', desc: 'Разметка и элементы',
@@ -412,7 +422,7 @@
                                 <tr><th>Элемент</th><th>Назначение</th></tr>
                                 <tr><td><code>&lt;!DOCTYPE html&gt;</code></td><td>Объявляет современный стандарт. Всегда первая строка.</td></tr>
                                 <tr><td><code>&lt;html lang="ru"&gt;</code></td><td>Корневой элемент; lang помогает поисковикам и скринридерам.</td></tr>
-                                <tr><td><code>&lt;head&gt;</code></td><td>Служебная информации: кодировка, заголовок, стили. Не видна пользователю. =)</td></tr>
+                                <tr><td><code>&lt;head&gt;</code></td><td>Служебная информация: кодировка, заголовок, стили. Не видна пользователю. =)</td></tr>
                                 <tr><td><code>&lt;meta charset="UTF-8"&gt;</code></td><td>Кодировка. Без неё будут «кракозябры» вместо кириллицы.</td></tr>
                                 <tr><td><code>&lt;meta name="viewport"&gt;</code></td><td>Корректное отображение на мобильных устройствах.</td></tr>
                                 <tr><td><code>&lt;title&gt;</code></td><td>Текст во вкладке браузера и в результатах поиска</td></tr>
@@ -426,7 +436,7 @@
                             <p>Правильно:</p>
                             <div class="code-block">&lt;p&gt;&lt;strong&gt;Жирный&lt;/strong&gt; и &lt;em&gt;курсив&lt;/em&gt;&lt;/p&gt;</div>
                         `,
-                        video: 'https://vkvideo.ru/video-123083697_456240045', 
+                        video: 'https://vkvideo.ru/video153833932_456239059',
                         practice: 'Создай файл index.html и напиши базовую структуру. Проверь, чтобы все теги были закрыты в правильном порядке (без пересечений).'
                     },
                     {
@@ -450,7 +460,7 @@
                                 <li><code>Width/height</code> – размер в пикселях</li>
                             </ul>
                         `,
-                        video: 'https://vkvideo.ru/video-3329589_456239195',
+                        video: 'https://vkvideo.ru/video153833932_456239062',
                         practice: 'Создай страницу с блоком div, внутри которого будет строчный элемент span, а также добавь любое изображение с обязательным атрибутом alt.'
                     },
                     {
@@ -478,7 +488,7 @@
 &lt;/html&gt;
                             </div>
                         `,
-                        video: 'https://vkvideo.ru/video-224325822_456248688', 
+                        video: 'https://vkvideo.ru/video-40137828_456262482',
                         practice: 'Скопируй код и создай файл index.html на компьютере. Проверь, как он откроется в браузере.'
                     }
                 ]
@@ -505,7 +515,7 @@
 &lt;/body&gt;
                             </div>
                         `,
-                        video: 'https://vkvideo.ru/video-111905078_456245390',
+                        video: 'https://vkvideo.ru/video-201895295_456239038',
                         practice: 'Создай файл script.js и подключи его в HTML с атрибутом defer.'
                     },
                     {
@@ -532,7 +542,7 @@ const user = { name: "Артур", age: 52 };
 const skills = ["HTML", "CSS", "JS"];
                             </div>
                         `,
-                        video: 'https://vkvideo.ru/video-66669811_456241179',
+                        video: 'https://vkvideo.ru/video-228135222_456239282',
                         practice: 'Создай переменные name, age и массив skills. Выведи в консоль фразу с помощью шаблонных строк.'
                     },
                     {
@@ -577,7 +587,7 @@ else {
                             </ol>
                             <p><strong>Анатомия URL:</strong> <code>https://my-site.netlify.app/projects/web.html?lang=ru#skills</code></p>
                         `,
-                        video: 'https://vkvideo.ru/video-222017290_456239048',
+                        video: 'https://vkvideo.ru/video-227259800_456239209',
                         practice: 'Разбери URL любого популярного сайта на составляющие: найдите протокол, домен, путь и параметры.'
                     },
                     {
@@ -592,7 +602,7 @@ else {
                             </ul>
                             <p><strong>Домены и DNS:</strong> DNS связывает понятные имена с IP. Свой домен покупают у регистратора (reg.ru).</p>
                         `,
-                        video: 'https://vkvideo.ru/video-21877467_166450320',
+                        video: 'https://vkvideo.ru/video-215868373_456239024',
                         practice: 'Создайте аккаунт на GitHub и опубликуйте ваш проект (из первого модуля) на GitHub Pages.'
                     },
                     {
@@ -610,7 +620,7 @@ else {
                                 <tr><td>500</td><td>Ошибка сервера</td></tr>
                             </table>
                         `,
-                        video: 'https://vkvideo.ru/video-211221104_456239090',
+                        video: 'https://vkvideo.ru/video-226447239_456239030',
                         practice: 'Откройте инструменты разработчика (F12) на вкладке Network (Сеть) на любом сайте и посмотрите коды состояния.'
                     }
                 ]
@@ -626,7 +636,7 @@ else {
                             <p><strong>JSON</strong> — текстовый формат обмена данными, основанный на синтаксисе JavaScript.</p>
                             <p>Для запросов используется встроенный метод <code>fetch()</code>.</p>
                         `,
-                        video: 'https://vkvideo.ru/video-66669811_456243412',
+                        video: 'https://vkvideo.ru/video-3329589_456239683',
                         practice: 'Сделай запрос к публичному API (https://jsonplaceholder.typicode.com/posts/1) с помощью fetch и выведи полученный JSON в консоль.'
                     }
                 ]
@@ -734,7 +744,7 @@ else {
                 <div class="tab-content" id="tab-video">
                     ${lessonData.video ? `
                         <div class="video-wrapper">
-                            <video src="${lessonData.video}" controls playsinline preload="metadata"></video>
+                            <iframe src="${getEmbedUrl(lessonData.video)}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
                         </div>
                     ` : '<p style="color:var(--muted)">Видео для этого занятия пока не добавлено.</p>'}
                 </div>
@@ -756,8 +766,10 @@ else {
             btn.classList.add('active');
             document.getElementById('tab-' + tabId).classList.add('active');
             
-            const vid = document.querySelector('#tab-video video');
-            if (vid && tabId !== 'video') vid.pause();
+            const iframe = document.querySelector('#tab-video iframe');
+            if (iframe && tabId !== 'video') {
+                iframe.src = iframe.src; // Останавливает воспроизведение при уходе со вкладки
+            }
         }
 
         function markRead(id) {
