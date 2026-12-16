@@ -139,7 +139,7 @@
 
         /* ПЛЕЕР ВИДЕО */
         .video-wrapper { width: 100%; aspect-ratio: 16/9; background: #000; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); margin-bottom: 15px; position: relative; }
-        .video-wrapper video { width: 100%; height: 100%; display: block; outline: none; background: #000; }
+        .video-wrapper iframe { width: 100%; height: 100%; display: block; border: none; }
         .video-fallback { font-size: 13px; color: var(--muted); margin-top: 10px; }
         .video-fallback a { color: var(--cyan); text-decoration: underline; }
 
@@ -401,7 +401,7 @@
     </footer>
 
     <script>
-        // === ДАННЫЕ КУРСА С РАБОЧИМИ MP4-ВИДЕО (W3C / MDN / W3Schools / Google CDN) ===
+        // === ДАННЫЕ КУРСА С ТЕМАТИЧЕСКИМИ ВИДЕОУРОКАМИ (YouTube) ===
         const courseData = [
             {
                 id: 'm1', num: '01', title: 'HTML и структура страницы', desc: 'Разметка и элементы',
@@ -428,8 +428,7 @@
                             <p>Правильно:</p>
                             <div class="code-block">&lt;p&gt;&lt;strong&gt;Жирный&lt;/strong&gt; и &lt;em&gt;курсив&lt;/em&gt;&lt;/p&gt;</div>
                         `,
-                        video: 'https://media.w3.org/2010/05/sintel/trailer.mp4',
-                        videoAlt: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
+                        video: 'https://www.youtube.com/embed/qz0aGYrrlhU',
                         practice: 'Создай файл index.html и напиши базовую структуру. Проверь, чтобы все теги были закрыты в правильном порядке (без пересечений).'
                     },
                     {
@@ -453,8 +452,7 @@
                                 <li><code>Width/height</code> – размер в пикселях</li>
                             </ul>
                         `,
-                        video: 'https://media.w3.org/2010/05/bunny/trailer.mp4',
-                        videoAlt: 'https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
+                        video: 'https://www.youtube.com/embed/UB1O30fR-EE',
                         practice: 'Создай страницу с блоком div, внутри которого будет строчный элемент span, а также добавь любое изображение с обязательным атрибутом alt.'
                     },
                     {
@@ -482,8 +480,7 @@
 &lt;/html&gt;
                             </div>
                         `,
-                        video: 'https://media.w3.org/2010/05/video/movie_300.mp4',
-                        videoAlt: 'https://www.w3schools.com/html/mov_bbb.mp4',
+                        video: 'https://www.youtube.com/embed/SKXkC4SqtRk',
                         practice: 'Скопируй код и создай файл index.html на компьютере. Проверь, как он откроется в браузере.'
                     }
                 ]
@@ -510,8 +507,7 @@
 &lt;/body&gt;
                             </div>
                         `,
-                        video: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
-                        videoAlt: 'https://media.w3.org/2010/05/sintel/trailer.mp4',
+                        video: 'https://www.youtube.com/embed/W6NZfCO5SIk',
                         practice: 'Создай файл script.js и подключи его в HTML с атрибутом defer.'
                     },
                     {
@@ -538,8 +534,7 @@ const user = { name: "Артур", age: 52 };
 const skills = ["HTML", "CSS", "JS"];
                             </div>
                         `,
-                        video: 'https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
-                        videoAlt: 'https://media.w3.org/2010/05/bunny/trailer.mp4',
+                        video: 'https://www.youtube.com/embed/PkZNo7MFNFg',
                         practice: 'Создай переменные name, age и массив skills. Выведи в консоль фразу с помощью шаблонных строк.'
                     },
                     {
@@ -561,8 +556,7 @@ else {
 }
                             </div>
                         `,
-                        video: 'https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',
-                        videoAlt: 'https://www.w3schools.com/html/movie.mp4',
+                        video: 'https://www.youtube.com/embed/IsG4Xd6LlsM',
                         practice: 'Создай скрипт, который проверяет переменную hour. Если hour < 12, выведи "Доброе утро", иначе — "Добрый вечер".'
                     }
                 ]
@@ -585,8 +579,7 @@ else {
                             </ol>
                             <p><strong>Анатомия URL:</strong> <code>https://my-site.netlify.app/projects/web.html?lang=ru#skills</code></p>
                         `,
-                        video: 'https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4',
-                        videoAlt: 'https://media.w3.org/2010/05/video/movie_300.mp4',
+                        video: 'https://www.youtube.com/embed/7_LPdttKXPc',
                         practice: 'Разбери URL любого популярного сайта на составляющие: найдите протокол, домен, путь и параметры.'
                     },
                     {
@@ -601,8 +594,7 @@ else {
                             </ul>
                             <p><strong>Домены и DNS:</strong> DNS связывает понятные имена с IP. Свой домен покупают у регистратора (reg.ru).</p>
                         `,
-                        video: 'https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4',
-                        videoAlt: 'https://media.w3.org/2010/05/sintel/trailer.mp4',
+                        video: 'https://www.youtube.com/embed/2X8Yh6c0L5c',
                         practice: 'Создайте аккаунт на GitHub и опубликуйте ваш проект (из первого модуля) на GitHub Pages.'
                     },
                     {
@@ -620,8 +612,7 @@ else {
                                 <tr><td>500</td><td>Ошибка сервера</td></tr>
                             </table>
                         `,
-                        video: 'https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4',
-                        videoAlt: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
+                        video: 'https://www.youtube.com/embed/qmpUfWN7hh4',
                         practice: 'Откройте инструменты разработчика (F12) на вкладке Network (Сеть) на любом сайте и посмотрите коды состояния.'
                     }
                 ]
@@ -637,8 +628,7 @@ else {
                             <p><strong>JSON</strong> — текстовый формат обмена данными, основанный на синтаксисе JavaScript.</p>
                             <p>Для запросов используется встроенный метод <code>fetch()</code>.</p>
                         `,
-                        video: 'https://storage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4',
-                        videoAlt: 'https://www.w3schools.com/html/mov_bbb.mp4',
+                        video: 'https://www.youtube.com/embed/PoRJizFvM7s',
                         practice: 'Сделай запрос к публичному API (https://jsonplaceholder.typicode.com/posts/1) с помощью fetch и выведи полученный JSON в консоль.'
                     }
                 ]
@@ -746,15 +736,16 @@ else {
                 <div class="tab-content" id="tab-video">
                     ${lessonData.video ? `
                         <div class="video-wrapper">
-                            <video controls playsinline preload="metadata">
-                                <source src="${lessonData.video}" type="video/mp4">
-                                ${lessonData.videoAlt ? `<source src="${lessonData.videoAlt}" type="video/mp4">` : ''}
-                                Ваш браузер не поддерживает тег video.
-                            </video>
+                            <iframe 
+                                src="${lessonData.video}?rel=0" 
+                                allow="autoplay; encrypted-media; fullscreen; picture-in-picture" 
+                                allowfullscreen
+                                loading="lazy">
+                            </iframe>
                         </div>
                         <p class="video-fallback">
-                            Видео загружается напрямую в формате MP4. Если нужно, 
-                            <a href="${lessonData.video}" target="_blank">откройте ролик в новой вкладке →</a>
+                            Видео загружается из YouTube. Если ролик недоступен, 
+                            <a href="${lessonData.video.replace('/embed/', '/watch?v=')}" target="_blank">откройте его на YouTube →</a>
                         </p>
                     ` : '<p style="color:var(--muted)">Видео для этого занятия пока не добавлено.</p>'}
                 </div>
@@ -775,9 +766,6 @@ else {
             document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
             btn.classList.add('active');
             document.getElementById('tab-' + tabId).classList.add('active');
-            
-            const vid = document.querySelector('#tab-video video');
-            if (vid && tabId !== 'video') vid.pause();
         }
 
         function markRead(id) {
